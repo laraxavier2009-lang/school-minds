@@ -53,6 +53,7 @@ function Portal() {
 
         <Link
           to="/painel/login"
+          preload={false}
           className="animate-fade-in-up block rounded-2xl border-2 bg-white p-5 transition-all hover:-translate-y-0.5 hover:shadow-lg"
           style={{
             borderColor: "#1B6CA8",
@@ -75,6 +76,7 @@ function Portal() {
 
         <Link
           to="/painel/gestor/login"
+          preload={false}
           className="animate-fade-in-up block rounded-2xl border-2 bg-white p-5 transition-all hover:-translate-y-0.5 hover:shadow-lg"
           style={{
             borderColor: "#D97706",
