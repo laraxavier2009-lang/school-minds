@@ -87,17 +87,17 @@ export function ProtectedRoute({ children, cargosPermitidos }: Props) {
 
     void verificar();
 
-    const { data: sub } = supabaseClient.auth.onAuthStateChange((_event, session) => {
-      if (!ativo) return;
-      if (!session) {
-        setAutorizado(false);
-        redirecionarParaLogin();
-      }
+    const {
+      data: { subscription },
+    } = supabaseClient.auth.onAuthStateChange((event, session) => {
+      if (!ativo || event !== "SIGNED_OUT" || session) return;
+      setAutorizado(false);
+      redirecionarParaLogin();
     });
 
     return () => {
       ativo = false;
-      sub.subscription.unsubscribe();
+      subscription.unsubscribe();
     };
   }, []);
 
