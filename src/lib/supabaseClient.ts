@@ -18,4 +18,12 @@ if (!supabaseUrl || !supabaseAnonKey) {
   console.warn("[Supabase] Variáveis de ambiente não encontradas durante a inicialização.");
 }
 
-export const supabaseClient = createClient<Database>(supabaseUrl, supabaseAnonKey);
+export const supabaseClient = createClient<Database>(
+  supabaseUrl || "https://placeholder.supabase.co",
+  supabaseAnonKey || "placeholder-anon-key",
+  {
+    auth: {
+      persistSession: typeof window !== "undefined",
+    },
+  }
+);
