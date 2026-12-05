@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { supabaseClient } from "@/lib/supabaseClient";
 import { toast } from "sonner";
@@ -13,9 +13,17 @@ export function ProtectedRoute({ children, cargosPermitidos }: Props) {
   const navigate = useNavigate();
   const [autorizado, setAutorizado] = useState(false);
   const [verificando, setVerificando] = useState(true);
+  const navigateRef = useRef(navigate);
+  const cargosPermitidosRef = useRef(cargosPermitidos);
+  navigateRef.current = navigate;
+  cargosPermitidosRef.current = cargosPermitidos;
 
   useEffect(() => {
     let ativo = true;
+
+    function redirecionarParaLogin() {
+      void navigateRef.current({ to: "/painel/login", replace: true });
+    }
 
     async function verificar() {
       try {
@@ -25,7 +33,7 @@ export function ProtectedRoute({ children, cargosPermitidos }: Props) {
         if (!ativo) return;
         if (!session) {
           setVerificando(false);
-          void navigate({ to: "/painel/login", replace: true });
+          redirecionarParaLogin();
           return;
         }
         const { data: equipe, error } = await supabaseClient
@@ -38,7 +46,7 @@ export function ProtectedRoute({ children, cargosPermitidos }: Props) {
           console.error("[Painel] Falha ao consultar o perfil da equipe.", error);
           toast.error("Não foi possível verificar sua autorização.");
           setVerificando(false);
-          void navigate({ to: "/painel/login", replace: true });
+          redirecionarParaLogin();
           return;
         }
         if (!equipe) {
@@ -46,18 +54,24 @@ export function ProtectedRoute({ children, cargosPermitidos }: Props) {
           const { error: signOutError } = await supabaseClient.auth.signOut();
           if (signOutError)
             console.error("[Painel] Falha ao encerrar sessão sem autorização.", signOutError);
+          if (!ativo) return;
           setVerificando(false);
-          void navigate({ to: "/painel/login", replace: true });
+          redirecionarParaLogin();
           return;
         }
-        const cargosAutorizados = cargosPermitidos ?? ["gestor", "psicologo", "orientador"];
+        const cargosAutorizados = cargosPermitidosRef.current ?? [
+          "gestor",
+          "psicologo",
+          "orientador",
+        ];
         if (!cargosAutorizados.includes(equipe.cargo)) {
           toast.error("Acesso não autorizado para este perfil.");
           const { error: signOutError } = await supabaseClient.auth.signOut();
           if (signOutError)
             console.error("[Painel] Falha ao encerrar sessão sem autorização.", signOutError);
+          if (!ativo) return;
           setVerificando(false);
-          void navigate({ to: "/painel/login", replace: true });
+          redirecionarParaLogin();
           return;
         }
         setAutorizado(true);
@@ -67,7 +81,7 @@ export function ProtectedRoute({ children, cargosPermitidos }: Props) {
         console.error("[Painel] Falha ao verificar autorização.", error);
         toast.error("Erro ao verificar acesso. Faça login novamente.");
         setVerificando(false);
-        void navigate({ to: "/painel/login", replace: true });
+        redirecionarParaLogin();
       }
     }
 
@@ -77,7 +91,7 @@ export function ProtectedRoute({ children, cargosPermitidos }: Props) {
       if (!ativo) return;
       if (!session) {
         setAutorizado(false);
-        void navigate({ to: "/painel/login", replace: true });
+        redirecionarParaLogin();
       }
     });
 
@@ -85,7 +99,7 @@ export function ProtectedRoute({ children, cargosPermitidos }: Props) {
       ativo = false;
       sub.subscription.unsubscribe();
     };
-  }, [cargosPermitidos, navigate]);
+  }, []);
 
   if (verificando || !autorizado) {
     return (
