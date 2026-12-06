@@ -153,6 +153,7 @@ export function LoginEquipeEscola({ cargosPermitidos, titulo, descricao, textoBo
         <div className="mt-6 text-center">
           <Link
             to="/"
+            preload={false}
             className="text-sm underline-offset-2 hover:underline"
             style={{ color: "var(--cor-texto-leve)" }}
           >
