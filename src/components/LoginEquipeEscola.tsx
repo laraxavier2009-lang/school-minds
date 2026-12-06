@@ -33,7 +33,6 @@ export function LoginEquipeEscola({ cargosPermitidos, titulo, descricao, textoBo
       });
       if (error || !data.user) {
         setErro("E-mail ou senha incorretos.");
-        setCarregando(false);
         return;
       }
 
@@ -45,21 +44,19 @@ export function LoginEquipeEscola({ cargosPermitidos, titulo, descricao, textoBo
       if (membroError) {
         await supabaseClient.auth.signOut();
         setErro("Não foi possível verificar sua autorização. Tente novamente.");
-        setCarregando(false);
         return;
       }
       if (!membro || !cargosPermitidos.includes(membro.cargo)) {
         await supabaseClient.auth.signOut();
         setErro("Acesso não autorizado para este perfil.");
-        setCarregando(false);
         return;
       }
 
-      setCarregando(false);
       void navigate({ to: "/painel" });
     } catch (error) {
       console.error("[Painel] Falha durante o login.", error);
       setErro("Não foi possível entrar. Verifique sua conexão.");
+    } finally {
       setCarregando(false);
     }
   }
