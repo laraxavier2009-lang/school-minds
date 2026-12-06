@@ -104,6 +104,8 @@ export function LoginEquipeEscola({ cargosPermitidos, titulo, descricao, textoBo
               E-mail
             </span>
             <input
+              id="email"
+              name="email"
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
@@ -122,6 +124,8 @@ export function LoginEquipeEscola({ cargosPermitidos, titulo, descricao, textoBo
               Senha
             </span>
             <input
+              id="password"
+              name="password"
               type="password"
               value={senha}
               onChange={(event) => setSenha(event.target.value)}
