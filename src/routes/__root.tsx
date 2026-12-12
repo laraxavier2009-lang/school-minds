@@ -11,7 +11,6 @@ import {
 
 import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
-import { AlternadorTema } from "@/components/AlternadorTema";
 
 function NotFoundComponent() {
   return (
@@ -130,7 +129,6 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AlternadorTema />
       <div className={wrapperClass}>
         <Outlet />
       </div>
