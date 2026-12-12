@@ -123,6 +123,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isPanel = pathname.startsWith("/painel") && !pathname.startsWith("/painel/login");
+  const isLoginRoute = pathname === "/painel/login" || pathname === "/painel/gestor/login";
   const wrapperClass = isPanel
     ? "mx-auto min-h-screen w-full max-w-7xl"
     : "mx-auto min-h-screen w-full max-w-[480px]";
@@ -133,7 +134,11 @@ function RootComponent() {
       <div className={wrapperClass}>
         <Outlet />
       </div>
-      <Toaster position="top-right" richColors />
+      <Toaster
+        position="top-right"
+        richColors
+        style={isLoginRoute ? { pointerEvents: "none" } : undefined}
+      />
     </QueryClientProvider>
   );
 }
