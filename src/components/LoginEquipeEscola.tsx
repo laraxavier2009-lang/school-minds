@@ -67,7 +67,7 @@ export function LoginEquipeEscola({ cargosPermitidos, titulo, descricao, textoBo
       style={{ background: "var(--cor-fundo)" }}
     >
       <div
-        className="w-full max-w-sm animate-fade-in-up"
+        className="w-full max-w-sm"
         style={{
           background: "var(--cor-card)",
           borderRadius: 12,
