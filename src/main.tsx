@@ -1,4 +1,3 @@
-import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "@tanstack/react-router";
 
@@ -12,7 +11,5 @@ if (!rootElement) {
 }
 
 createRoot(rootElement).render(
-  <StrictMode>
-    <RouterProvider router={getRouter()} />
-  </StrictMode>,
+  <RouterProvider router={getRouter()} />,
 );
